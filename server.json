@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.digitalfuture/docforge-x402",
+  "title": "DocForge — PDF, Invoice, DOCX & XLSX Generator",
+  "description": "Generate binary PDF reports, invoices, DOCX & XLSX workbooks from Markdown/JSON via x402 & MCP.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/digitalfuture/docforge-x402",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://docforge.cloud.run/mcp"
+    }
+  ]
+}

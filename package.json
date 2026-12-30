@@ -1,0 +1,14 @@
+{
+  "name": "docforge-x402",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency binary PDF reports, exact-math invoices, Excel .xlsx workbooks (with SUM formulas), and Word .docx documents generator powered by x402 v2 (Base & Solana USDC), Polar.sh card keys, and Remote MCP (TDQS 4.5+).",
+  "scripts": {
+    "start": "node dist/server.mjs",
+    "test": "node --test tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
