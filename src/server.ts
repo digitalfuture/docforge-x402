@@ -194,6 +194,13 @@ export function createDocForgeServer(deps: ServerDeps = {}) {
       sendJson(res, 200, { version: 1, resources: Object.values(ROUTE_SPECS).map((r) => `${origin}${r.path}`) });
       return;
     }
+    if (method === "GET" && (pathname === "/.well-known/glama.json" || pathname === "/mcp/.well-known/glama.json")) {
+      sendJson(res, 200, {
+        $schema: "https://glama.ai/mcp/schemas/connector.json",
+        claim: "glama_claim_NRlLlGFXDK53uxJOhN-5QBigOwbXqXF9",
+      });
+      return;
+    }
     if (method === "GET" && pathname === "/openapi.json") {
       sendJson(res, 200, buildOpenApiJson(origin, Object.values(ROUTE_SPECS), env));
       return;
