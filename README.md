@@ -1,6 +1,7 @@
 # DocForge — PDF, Invoice, DOCX & XLSX Generator (`x402 v2` + Remote MCP)
 
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.digitalfuture/docforge-x402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.digitalfuture/docforge-x402)
+[![DocForge — Serverdex Report Card](https://serverdex.io/server/io-github-digitalfuture-docforge-x402/report-badge.svg)](https://serverdex.io/server/io-github-digitalfuture-docforge-x402?utm_source=report-badge)
 
 Zero-dependency Node.js binary document generator engineered for **Google Cloud Run Starter Tier** (`--no-build`), AI agents, and Remote MCP clients. Mirror companion to [**DocParse**](https://docparse.cloud.run) (`PDF/DOCX/XLSX/HTML → Markdown`). Follows the **DigitalFuture TDQS 4.5+ standard** (`7/7` `verb_noun` annotated MCP tools).
 
