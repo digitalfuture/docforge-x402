@@ -2339,6 +2339,11 @@ function createDocForgeServer(deps = {}) {
       sendJson(res, 200, { version: 1, resources: Object.values(ROUTE_SPECS).map((r) => `${origin}${r.path}`) });
       return;
     }
+    if (method === "GET" && pathname === "/.well-known/paidbybots-claim.txt") {
+      res.writeHead(200, { ...CORS_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+      res.end("paidbybots-claim: fa4ce098321c46ee18730b7ea500a74b27e5e7719bb2656338e69b617d8aa63a\n");
+      return;
+    }
     if (method === "GET" && (pathname === "/.well-known/glama.json" || pathname === "/mcp/.well-known/glama.json")) {
       sendJson(res, 200, {
         $schema: "https://glama.ai/mcp/schemas/connector.json",
