@@ -13,6 +13,7 @@ Zero-dependency Node.js binary document generator engineered for **Google Cloud 
 - **Offline Standalone Skill (`$6` on Agensi.io):** [Offline PDF, Invoice, DOCX & XLSX Document Generator](https://www.agensi.io/skills/offline-pdf-invoice-docx-xlsx-document-generator)
 - **All 7 Pro Offline Agent Skills (`$24`, save 44%):** [Agensi.io Suite](https://www.agensi.io/bundles/complete-digitalfuture-ai-agent-suite-7-pro-skills)
 - **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
+- **Agents Index (Verified + Partner):** [io.github.digitalfuture/docforge-x402](https://agentsindex.org/agents/io-github-digitalfuture-docforge-x402/) · [Leave a Review](https://agentsindex.org/review/?agent=io-github-digitalfuture-docforge-x402&invite=353a80ae12b437cf)
 
 ## Endpoints & MCP Tools
 | Endpoint | MCP Tool (`verb_noun`) | Price (USDC) | Description |
