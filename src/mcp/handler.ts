@@ -357,7 +357,7 @@ export async function handleMcpJsonRpc(
                   {
                     name: env.APP_NAME || "DocForge",
                     version: env.APP_VERSION || "0.1.0",
-                    brandPortal: "https://digitalfuture.cloud.run",
+                    brandPortal: "https://digitalfuture.app",
                     companionParser: "https://docparse.cloud.run",
                     formats: ["pdf", "invoice-pdf", "xlsx", "docx"],
                     paidTools: {

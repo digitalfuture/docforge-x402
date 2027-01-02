@@ -128,7 +128,7 @@ export function buildLlmsTxt(origin: string): string {
 - OpenAPI 3.1.0: ${origin}/openapi.json
 - x402 Manifest: ${origin}/.well-known/x402
 - Companion Parser (PDF/DOCX/XLSX/HTML -> Markdown): https://docparse.cloud.run
-- Brand Portal: https://digitalfuture.cloud.run
+- Brand Portal: https://digitalfuture.app
 `;
 }
 
@@ -188,7 +188,7 @@ export function renderLandingHtml(origin: string, env: Env): string {
       <a href="/llms.txt">llms.txt</a>
       <a href="/health">Health</a>
       <a href="https://docparse.cloud.run">DocParse (Parser)</a>
-      <a href="https://digitalfuture.cloud.run">DigitalFuture Hub</a>
+      <a href="https://digitalfuture.app">DigitalFuture Hub</a>
       <a href="https://github.com/digitalfuture/docforge-x402">GitHub</a>
     </div>
 
