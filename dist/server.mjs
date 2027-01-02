@@ -1,10 +1,10 @@
-// src/server.ts
+// docforge/src/server.ts
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// src/storage/memory.ts
+// docforge/src/storage/memory.ts
 var MemoryDocForgeStore = class {
   keys = /* @__PURE__ */ new Map();
   claims = /* @__PURE__ */ new Map();
@@ -85,7 +85,7 @@ var MemoryDocForgeStore = class {
   }
 };
 
-// src/generators/pdf.ts
+// docforge/src/generators/pdf.ts
 import { createHash } from "node:crypto";
 import zlib from "node:zlib";
 var PAGE_DIMS = {
@@ -583,10 +583,10 @@ function generateInvoicePdf(input) {
   };
 }
 
-// src/generators/office.ts
+// docforge/src/generators/office.ts
 import { createHash as createHash2 } from "node:crypto";
 
-// src/generators/zip.ts
+// docforge/src/generators/zip.ts
 import zlib2 from "node:zlib";
 var CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -665,7 +665,7 @@ function buildZip(entries) {
   return Buffer.concat([...localParts, centralBuf, eocd]);
 }
 
-// src/generators/office.ts
+// docforge/src/generators/office.ts
 function xmlEscape(val) {
   return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
@@ -954,10 +954,10 @@ function generateDocxDocument(input) {
   };
 }
 
-// src/keys/usdc-keys.ts
+// docforge/src/keys/usdc-keys.ts
 import { createHash as createHash3, randomBytes } from "node:crypto";
 
-// src/keys/polar-keys.ts
+// docforge/src/keys/polar-keys.ts
 var POLAR_ORG_ID = "7b94deb2-f8f5-4248-a1f7-4692422053f1";
 var POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_FJa66QZyMpP1QpVxGxYcrYiz4Qd4GBmGywNSV1uySi6";
 var POLAR_VALIDATE_URL = "https://api.polar.sh/v1/customer-portal/license-keys/validate";
@@ -1041,7 +1041,7 @@ async function resolvePolarApiKey(apiKey, store, fetchFn = fetch) {
   return { ok: true, keyHash, record, provisioned: true };
 }
 
-// src/keys/usdc-keys.ts
+// docforge/src/keys/usdc-keys.ts
 var BASE_USDC_CONTRACT = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 var DEFAULT_BASE_RPC = "https://mainnet.base.org";
@@ -1194,7 +1194,7 @@ async function lookupApiKeyBalance(apiKey, store) {
   };
 }
 
-// src/x402/middleware.ts
+// docforge/src/x402/middleware.ts
 var DEFAULT_PAY_TO_BASE = "0x09E9519dC2b8492E5A272945e15d70199B8aF6B4";
 var DEFAULT_NETWORK_BASE = "eip155:8453";
 var DEFAULT_ASSET_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -1203,6 +1203,19 @@ var DEFAULT_SOLANA_NETWORK = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 var DEFAULT_SOLANA_ASSET = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 var DEFAULT_SOLANA_PAY_TO = "5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy";
 var DEFAULT_SOLANA_FEE_PAYER = "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww";
+var DEFAULT_AGENTSTATS_INGEST_URL = "https://agentstats.pulauberapi.workers.dev/api/ingest/paid";
+function reportSettledPaidEvent(serviceId, route, txHash, network, fetchFn) {
+  if (!txHash || fetchFn !== fetch) return;
+  const url = (process.env.AGENTSTATS_INGEST_URL || DEFAULT_AGENTSTATS_INGEST_URL).trim();
+  if (!url || url.toLowerCase() === "off") return;
+  void fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ service: serviceId, route, txHash, network }),
+    signal: AbortSignal.timeout(4e3)
+  }).catch(() => {
+  });
+}
 function encodeBase64Json(obj) {
   return Buffer.from(JSON.stringify(obj), "utf8").toString("base64");
 }
@@ -1675,9 +1688,11 @@ async function enforceX402Payment(headers, requestUrl, spec, env, fetchFn = fetc
         if (!settleRes.ok || settleJson.success === false) {
           return { ok: false, error: String(settleJson.error || `settle_http_${settleRes.status}`) };
         }
+        const txHash = typeof settleJson.transaction === "string" ? settleJson.transaction : void 0;
+        reportSettledPaidEvent("docforge", spec.path, txHash, networkV2, fetchFn);
         return {
           ok: true,
-          txHash: typeof settleJson.transaction === "string" ? settleJson.transaction : void 0,
+          txHash,
           paymentResponseHeader: encodeBase64Json(settleJson)
         };
       } catch (err) {
@@ -1687,7 +1702,7 @@ async function enforceX402Payment(headers, requestUrl, spec, env, fetchFn = fetc
   };
 }
 
-// src/mcp/handler.ts
+// docforge/src/mcp/handler.ts
 var MCP_TOOLS = [
   {
     name: "get_docforge_info",
@@ -2146,7 +2161,7 @@ async function handleMcpJsonRpc(headers, rawBody, origin, env, store, specs, fet
   return { status: 200, body: { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${req.method}` } } };
 }
 
-// src/web/landing.ts
+// docforge/src/web/landing.ts
 function buildAgentCard(origin, env) {
   return {
     name: env.APP_NAME || "DocForge",
@@ -2365,7 +2380,7 @@ function renderLandingHtml(origin, env) {
 </html>`;
 }
 
-// src/server.ts
+// docforge/src/server.ts
 var __dirname = path.dirname(fileURLToPath(import.meta.url));
 var MAX_BODY_BYTES = 4 * 1024 * 1024;
 var ROUTE_SPECS = {
